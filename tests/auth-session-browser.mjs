@@ -118,10 +118,14 @@ try {
         await page.getByRole('heading', { name: /Welcome back,/ }).waitFor();
       });
       pass(name, 'verified login persists across a page reload');
-      await navigate(async () => {
-        await page.goto(base + '/settings');
-        await page.getByPlaceholder('Your name', { exact: true }).waitFor();
-      });
+      // Enter Settings through the app, preserving the session under test.
+      // A second document unload here races WebKit's cancelled Firestore polls
+      // with token renewal. Reload persistence is already asserted just above.
+      await page.getByRole('button', { name: 'Open menu', exact: true }).click();
+      await page.getByRole('navigation', { name: 'Mobile navigation' })
+        .getByRole('link', { name: 'Settings', exact: true }).click();
+      await page.waitForURL('**/settings');
+      await page.getByPlaceholder('Your name', { exact: true }).waitFor();
       await page.getByPlaceholder('Your name', { exact: true }).fill('Unsaved session test');
       const before = refreshes;
       awaitingRenewal = true;
