@@ -15,6 +15,7 @@ import AuthenticatedHeader from '@/components/AuthenticatedHeader'
 import Footer from '@/components/Footer'
 import Badge from '@/components/ui/Badge'
 import CategoryPlaceholder from '@/components/CategoryPlaceholder'
+import { UNIVERSITIES } from '@/lib/universities'
 
 const CONDITION_TONE = {
   New: 'green',
@@ -169,6 +170,8 @@ export default function ListingDetailPage() {
             <div>
               <h1 className="[overflow-wrap:anywhere] text-3xl font-bold text-text-primary mb-2">{listing.title}</h1>
               <p className="text-3xl font-bold text-primary-dark">${Number(listing.price).toFixed(2)}</p>
+              <p className="mt-3 text-sm text-text-secondary">{UNIVERSITIES.find(u => u.domain === listing.campusId)?.name ?? getUniversity(listing.sellerEmail)} · {UNIVERSITIES.find(u => u.domain === listing.campusId)?.city}</p>
+              {listing.marketRegion === 'us-ga' && <p className="mt-2 text-sm text-primary-dark">Shared across Georgia universities. Agree on a public pickup location with the seller before traveling.</p>}
             </div>
 
             {/* Description */}

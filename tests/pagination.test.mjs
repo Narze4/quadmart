@@ -20,7 +20,7 @@ before(async()=>{
  await batch.commit();
  const history=writeBatch(admin);
  history.set(doc(admin,'publicProfiles/seller'),{campusId:'emory.edu',displayName:'Paging seller'});
- history.set(doc(admin,'publicProfiles/foreign'),{campusId:'uga.edu',displayName:'Foreign seller'});
+ history.set(doc(admin,'publicProfiles/foreign'),{campusId:'utk.edu',displayName:'Foreign seller'});
  for(let i=0;i<135;i++)history.set(doc(admin,`notifications/n${String(i).padStart(4,'0')}`),{userId:i===134?'other':'pager',read:false,title:`Notice ${i}`,createdAt});
  for(let i=0;i<65;i++){
  history.set(doc(admin,`transactions/t${String(i).padStart(4,'0')}`),{buyerUid:'pager',sellerUid:i===64?'missing':'seller',listingTitle:`Trade ${i}`,price:i,createdAt,buyerReviewed:i===63});
@@ -80,7 +80,7 @@ test('profile listings and reviews have independent stable cursors and campus ch
  const listings=await allPages(profileListingsFeed(db,'seller','emory.edu').loadPage),reviews=await allPages(profileReviewsFeed(db,'seller','emory.edu').loadPage);
  assert.equal(listings.length,134);assert.equal(reviews.length,65);assert.equal(new Set(listings.map(x=>x.id)).size,134);assert.equal(new Set(reviews.map(x=>x.id)).size,65);
  assert.equal((await publicProfileFeed(db,'seller').loadPage()).items[0].displayName,'Paging seller');
- await assertFails(publicProfileFeed(db,'foreign').loadPage());await assertFails(profileListingsFeed(db,'seller','uga.edu').loadPage(null));await assertFails(profileReviewsFeed(db,'seller','uga.edu').loadPage(null));
+ await assertFails(publicProfileFeed(db,'foreign').loadPage());await assertFails(profileListingsFeed(db,'seller','uga.edu').loadPage(null));await assertFails(profileReviewsFeed(db,'seller','utk.edu').loadPage(null));
  const unverified=env.authenticatedContext('pager',{email:'pager@emory.edu',email_verified:false}).firestore();
  await assertFails(notificationFeed(unverified,'pager').loadPage(null));await assertFails(purchaseFeed(unverified,'pager').loadPage(null));await assertFails(publicProfileFeed(unverified,'seller').loadPage());
 });

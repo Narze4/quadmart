@@ -16,6 +16,7 @@ import Skeleton from '@/components/Skeleton'
 import ListingCard from '@/components/ListingCard'
 import EmptyState from '@/components/ui/EmptyState'
 import Button from '@/components/ui/Button'
+import { MarketScope } from '@/components/UniversityReach'
 
 const CATEGORY_META = {
   Product: { icon: '📦' },
@@ -63,6 +64,7 @@ export default function DashboardPage() {
 
 function CampusDashboard({ user }) {
   const [search, setSearch] = useState('')
+  const [scope, setScope] = useState('campus')
   const [category, setCategory] = useState('All')
   const [settledSearch, setSettledSearch] = useState('')
   const [retryKey, setRetryKey] = useState(0)
@@ -71,8 +73,8 @@ function CampusDashboard({ user }) {
   const pending = settledSearch !== search.trim()
   const campusId = getCampusId(user.email)
   const configuration = useMemo(() => ({
-    ...(searching ? { loadPage: marketplaceFeed(db, campusId, { category, search: settledSearch, condition: '', sort: 'newest', minPrice: '', maxPrice: '' }) } : recentListingsFeed(db, campusId)), retryKey,
-  }), [campusId, category, settledSearch, searching, retryKey])
+    ...(searching ? { loadPage: marketplaceFeed(db, campusId, { category, search: settledSearch, condition: '', sort: 'newest', minPrice: '', maxPrice: '', scope }) } : recentListingsFeed(db, campusId, scope)), retryKey,
+  }), [campusId, category, settledSearch, searching, retryKey, scope])
   const feed = useCursorFeed(configuration)
   const source = feed.items
   const recent = source
@@ -111,7 +113,7 @@ function CampusDashboard({ user }) {
                   type="text"
                   value={search}
                   onChange={e => setSearch(e.target.value)}
-                  placeholder="Search your campus listings…"
+                  placeholder={scope === 'region' ? 'Search Georgia listings…' : 'Search your campus listings…'}
                   className="w-full sm:w-64 pl-9 pr-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-white/60 text-sm focus:outline-none focus:ring-2 focus:ring-white/50"
                 />
               </div>
@@ -135,6 +137,7 @@ function CampusDashboard({ user }) {
       </div>
 
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full flex flex-col gap-12">
+        <MarketScope campusId={campusId} value={scope} onChange={setScope} />
         {fetchLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {Array.from({ length: 6 }).map((_, i) => (
@@ -152,7 +155,7 @@ function CampusDashboard({ user }) {
             tone="error"
             icon={<AlertIcon />}
             title="Something went wrong"
-            description="We couldn't load your campus listings right now."
+            description="We couldn't load listings right now."
             action={<Button onClick={handleRetry}>Try again</Button>}
           />
         ) : searchResults !== null ? (

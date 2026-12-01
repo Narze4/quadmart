@@ -12,7 +12,7 @@ import Footer from '@/components/Footer'
 import Button from '@/components/ui/Button'
 
 const BENEFITS = [
-  'See listings only from your own campus',
+  'Shop your campus and shared listings from nearby universities',
   'Message buyers and sellers directly',
   'Verified with your university email',
 ]

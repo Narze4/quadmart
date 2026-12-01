@@ -8,6 +8,7 @@ import CategoryPlaceholder from '@/components/CategoryPlaceholder'
 import { getUniversity, timeAgo, getListingStatus } from '@/lib/utils'
 import { isSampleSeller } from '@/lib/sellers'
 import SaveListingButton from '@/components/SaveListingButton'
+import { UNIVERSITIES } from '@/lib/universities'
 
 const CONDITION_TONE = {
   New: 'green',
@@ -109,7 +110,7 @@ export default function ListingCard({ listing, showSeller = true }) {
         <p className="text-lg font-bold text-primary-dark mb-2">${Number(listing.price).toFixed(2)}</p>
 
         <div className="flex items-center gap-1.5 text-xs text-text-secondary mb-3">
-          <span className="truncate">{getUniversity(listing.sellerEmail)}</span>
+          <span className="truncate">{UNIVERSITIES.find(u => u.domain === listing.campusId)?.name ?? getUniversity(listing.sellerEmail)}</span>
           {listing.createdAt && (
             <>
               <span aria-hidden="true">·</span>
@@ -117,7 +118,7 @@ export default function ListingCard({ listing, showSeller = true }) {
             </>
           )}
         </div>
-
+        {listing.marketRegion === 'us-ga' && <p className="text-xs text-primary-dark mb-3">Shared across Georgia · {UNIVERSITIES.find(u => u.domain === listing.campusId)?.city}</p>}
         <div className="flex items-center justify-between gap-2">
           {isSample ? (
             <span className="text-xs font-medium text-text-secondary">Sample listing</span>

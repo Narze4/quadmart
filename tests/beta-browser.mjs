@@ -28,7 +28,7 @@ async function admitted(page) {
   await page.waitForURL('**/dashboard');
   await page.getByRole('heading', { name: /^Welcome back,/ }).waitFor();
 }
-const blocked = page => page.getByRole('alert').filter({ hasText: 'This Emory beta is invitation-only.' }).waitFor();
+const blocked = page => page.getByRole('alert').filter({ hasText: 'This beta is invitation-only.' }).waitFor();
 try {
   for (const [engine, name] of [[chromium, 'chromium'], [webkit, 'webkit']]) {
     for (const endpoint of ['http://127.0.0.1:8080/emulator/v1/projects/demo-quadmart/databases/(default)/documents', 'http://127.0.0.1:9099/emulator/v1/projects/demo-quadmart/accounts']) assert((await fetch(endpoint, { method: 'DELETE' })).ok);
@@ -91,7 +91,7 @@ try {
         await bp.locator('#login-email:enabled').waitFor();
       });
       await login(bp, 'beta-seller'); await admitted(bp);
-      assert.equal(await bp.getByText('This Emory beta is invitation-only.', { exact: false }).count(), 0);
+      assert.equal(await bp.getByText('This beta is invitation-only.', { exact: false }).count(), 0);
       pass(name);
     } catch (error) {
       console.log(JSON.stringify({ betaBrowserFailure: true, browser: name, afterCheck: checks,

@@ -1,7 +1,9 @@
-QuadMart beta cloud connection — November 2, 2026
+QuadMart beta cloud connection — November 3, 2026
 
-STATUS: beta cloud configuration is saved; deployment and hosted acceptance
-are blocked on Vercel CLI sign-in renewal. No invitations are authorized.
+STATUS: Narze4/quadmart is connected and beta/backend has a new Ready Preview.
+The owner completed Vercel MFA; the saved Preview-only NODE_OPTIONS fix is now
+deployed. Basic page, access-protection and API module-loading checks passed.
+Hosted acceptance is incomplete. No invitations are authorized.
 This file contains public resource identifiers, not credentials.
 
 CREATED AND VERIFIED IN THE CONSOLE
@@ -9,6 +11,7 @@ Firebase project: quadmart-beta, number 851588712518, Spark no-cost plan.
 Firestore: default Standard database, nam5. Tested beta rules deployed and
 byte-for-byte verified; all 21 indexes match the manifest and are READY.
 Only betaSettings/access exists: invite-only, campusId emory.edu. No memberships.
+The two disposable hosted test accounts were removed; Auth is empty again.
 Web app: QuadMart Beta Web, 1:851588712518:web:8f0c91bc4d004b5d8b6247.
 Authentication: Email/Password enabled; passwordless email links remain off.
 Password policy: Require enforcement, minimum 12, maximum 4096 characters.
@@ -21,13 +24,46 @@ App Check enforcement remains pending a successful hosted token test.
 Vercel: narze4s-projects / quadmart-beta, Hobby.
 Vercel project ID: prj_CV5KIH2rwT2Rs67MOrFpzyNL1mwS.
 Deployment protection: Standard Protection, Require Log In enabled.
-No beta deployment, Git connection, cloud service-account key, or tester account.
-Fourteen configuration values saved only in Preview; none are server secrets.
+Git connection: Narze4/quadmart, explicitly approved November 2. PR comments off.
+Fifteen configuration values saved only in Preview; none are server secrets.
 System environment variables enabled; OIDC issuer mode is Team.
-Reserved quadmart-beta-preview.vercel.app. It currently has no deployment and
-is attached to the new beta project's default Production domain slot. Assign
-it to the actual Preview deployment after deploying; never deploy this app as
-Production. The original generated project-wseoq.vercel.app redirects to it.
+quadmart-beta-preview.vercel.app is assigned to Preview branch beta/backend.
+The original generated project-wseoq.vercel.app redirects to it. Anonymous HTTP
+requests to the hostname and API redirect to Vercel login. Protection stays on.
+Build settings: Next.js, Node 22.x, npm ci, Basic free build machine, no paid
+concurrency. vercel.json disables automatic deployments of beta/backend so this
+branch cannot accidentally deploy into the existing development Vercel project.
+
+PUBLISHED BUILD AND RUNTIME FIX
+Remote beta/backend commit: f966db2bbce737544f61c3bb4f59d172d9c41c8c.
+Its tree matches local candidate 18dd000d6ece14632506f14f13e089594216020d.
+CI run 81: https://github.com/Narze4/quadmart/actions/runs/41552324134 — passed.
+Ready Preview: https://vercel.com/narze4s-projects/quadmart-beta/2kpaK4sDFghdLHuzMW7qEneg2LyP
+The first attempt was labelled Production by Vercel despite the Preview dialog;
+the app's project guard rejected it at build time. It never served the app.
+Vercel documents this first-deployment behavior; a failed first attempt counts.
+No Production variables or credentials were added, and main/development branch
+heads are unchanged.
+
+The subsequent Preview builds and serves public pages, but its /api/market
+handler failed to load firebase-admin/auth: jwks-rsa 4 requires jose 6 via native
+require(ESM), which Vercel disables by default. Saved only in beta Preview:
+  NODE_OPTIONS=--experimental-require-module
+A clean npm ci --omit=dev installation of the exact lockfile reproduced the
+ERR_REQUIRE_ESM failure with require(ESM) disabled; enabling the documented flag
+successfully loaded Auth, App Check, Firestore and Google Auth. No dependency
+downgrade, IAM expansion or weaker authorization was used.
+
+The November 3 redeployment is Ready:
+https://vercel.com/narze4s-projects/quadmart-beta/8ct3DHeXyiMRQXox9Xh3D1ahnp8E
+Source remains beta/backend at f966db2, environment Preview, fresh build without
+cache, duration 1m25s. GitHub reports Vercel - quadmart-beta success for this build.
+The beta-preview alias points to it. Homepage, login and signup loaded; signed-out
+dashboard navigation redirected to login. Vercel request logs show GET /api/market
+405 (the route is POST-only), rather than the previous runtime import crash.
+No Runtime Logs were present during these checks. This establishes module loading,
+not successful authenticated POSTs or keyless database access. An anonymous HTTP
+request still returned 302 to Vercel sign-in. No protection or billing was changed.
 
 PREPARED APPLICATION CHANGES
 The beta browser, server and build must agree on the beta Firebase project,
@@ -67,16 +103,9 @@ read back. Real token exchange and wrong-subject rejection await deployment;
 configuration inspection alone does not establish those runtime results.
 
 NEXT CLOUD STEPS
-1. Finish Vercel CLI sign-in renewal with the account holder. The old session
-   expired; the official CLI removed its expired login. Device authorization
-   showed a disabled Allow Access button, and the bounded login attempt expired.
-   Do not reuse an expired code, automate MFA, or create a broad replacement key.
-   Automatic approval review rejected starting a new GitHub integration because
-   that repository scope was not explicitly approved; no connection was made.
-   Use the existing CLI route, or obtain specific integration approval if needed.
-2. Deploy the tested beta candidate to the separate Preview, keeping deployment
-   protection enabled. Verify the actual project/environment and alias the
-   reserved hostname to that Preview. Check all saved values after CLI renewal.
+1. Deployment and basic hosted checks are complete; authenticate a beta test
+   account and verify the real POST handlers and keyless server access next.
+2. Continue acceptance on the protected, branch-bound beta hostname.
    QUADMART_ENABLE_UPLOADS=false until independent beta photo access is ready.
    Do not push the candidate onto the existing development auto-deploy branch
    before that project's rules are separately coordinated.
@@ -97,4 +126,6 @@ Do not copy or reuse that credential for beta.
 References:
 https://vercel.com/docs/oidc/gcp
 https://vercel.com/docs/oidc/reference
+https://vercel.com/docs/deployments/environments#first-deployment
+https://vercel.com/docs/functions/runtimes/node-js/advanced-node-configuration
 https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider

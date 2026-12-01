@@ -55,13 +55,13 @@ const SAMPLE_LISTINGS = [
 
 const BUYER_STEPS = [
   { title: 'Verify email', desc: 'Confirm access to your supported university email to join your campus marketplace.' },
-  { title: 'Browse listings', desc: 'See what people with verified university emails are offering on your campus.' },
+  { title: 'Browse listings', desc: 'Shop your campus or explore listings shared across supported Georgia universities.' },
   { title: 'Connect and transact', desc: 'Message the seller, agree on a time and place, and meet up on campus.' },
 ]
 
 const SELLER_STEPS = [
   { title: 'Create a listing', desc: 'Add photos, a price, and a description in a few quick steps.' },
-  { title: 'Reach your campus', desc: 'Your listing is visible to verified university-email accounts from your campus.' },
+  { title: 'Choose your reach', desc: 'Sell to your university or share your listing with verified accounts across supported Georgia universities.' },
   { title: 'Manage messages', desc: 'Buyers message you directly in-app — reply, negotiate, and set up a meetup.' },
 ]
 

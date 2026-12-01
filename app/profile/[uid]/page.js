@@ -14,6 +14,7 @@ import Footer from '@/components/Footer'
 import ListingCard from '@/components/ListingCard'
 import EmptyState from '@/components/ui/EmptyState'
 import Button from '@/components/ui/Button'
+import { getCampusId } from '@/lib/utils'
 
 function memberSince(ts) {
   if (!ts) return 'Unknown'
@@ -60,7 +61,7 @@ function ProfileContent({ user, uid, profile }) {
   const [activeTab, setActiveTab] = useState('Listings')
   const [listingRetry, setListingRetry] = useState(0)
   const [reviewRetry, setReviewRetry] = useState(0)
-  const listingConfiguration = useMemo(() => ({ ...profileListingsFeed(db, uid, profile.campusId), retryKey: listingRetry }), [uid, profile.campusId, listingRetry])
+  const listingConfiguration = useMemo(() => ({ ...profileListingsFeed(db, uid, profile.campusId, getCampusId(user.email)), retryKey: listingRetry }), [uid, profile.campusId, user.email, listingRetry])
   const reviewConfiguration = useMemo(() => ({ ...profileReviewsFeed(db, uid, profile.campusId), retryKey: reviewRetry }), [uid, profile.campusId, reviewRetry])
   const listings = useCursorFeed(listingConfiguration)
   const reviews = useCursorFeed(reviewConfiguration)

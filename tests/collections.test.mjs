@@ -19,7 +19,7 @@ before(async () => {
     batch.set(doc(admin, 'listings/foreign'), { sellerUid: 'owner', campusId: 'uga.edu', status: 'active', title: 'Private foreign title', createdAt });
     for (let i = 0; i < 65; i++) {
       batch.set(doc(admin, `conversations/c${String(i).padStart(3, '0')}`), { listingId: id(0), participants: ['owner', `buyer${i}`] });
-      batch.set(doc(admin, `publicProfiles/buyer${i}`), { campusId: i === 64 ? 'uga.edu' : 'emory.edu', displayName: `Buyer ${i}` });
+      batch.set(doc(admin, `publicProfiles/buyer${i}`), { campusId: i === 64 ? 'utk.edu' : 'emory.edu', displayName: `Buyer ${i}` });
     }
     await batch.commit();
   });

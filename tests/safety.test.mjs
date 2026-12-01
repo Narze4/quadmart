@@ -49,7 +49,7 @@ test('blocks prevent existing/new conversations and messages in both directions'
  for(const actor of [buyer,seller]) await assert.rejects(api(actor,'message',{conversationId:c.id,text:'Blocked',requestId:crypto.randomUUID()}),denied(403));
  await assert.rejects(api(buyer,'conversation',{listingId:'desk'}),denied(403));
  await assert.rejects(api(seller,'sale',{listingId:'desk',buyerUid:'buyer'}),denied(403));
- await assert.rejects(api(seller,'block',{targetUid:'outsider',blocked:true}),denied(404));
+ await api(seller,'block',{targetUid:'outsider',blocked:true});
  await api(buyer,'block',{targetUid:'seller',blocked:false});
  await api(seller,'message',{conversationId:c.id,text:'Allowed after unblock',requestId:crypto.randomUUID()});
 });

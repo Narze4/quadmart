@@ -2,6 +2,13 @@ QuadMart — beta connection candidate validation
 November 2, 2026 (America/New_York)
 
 RESULT
+Published CI run 81 on f966db2bbce737544f61c3bb4f59d172d9c41c8c passed:
+231 automated tests, 100 backend checkpoints, 143 Chromium/WebKit browser
+scenarios, lint and the production-dependency high-severity audit. Zero
+unexpected browser errors; 14 classified navigation cancellations (9 session,
+5 beta). https://github.com/Narze4/quadmart/actions/runs/41552324134
+This is a new CI result; the older local evidence below remains historical.
+
 Local candidate passed 231 distinct unit/emulator tests, 100 backend checks and
 143 Chromium/WebKit browser scenarios. Zero unexpected page errors. Eleven
 exact WebKit navigation cancellations were classified separately (six session,
@@ -53,21 +60,37 @@ NEW ISOLATION COVERAGE
 CLOUD STATUS AND LIMITS
 Email/Password Auth, enforced 12-character password minimum and QuadMart Beta
 Web are configured in quadmart-beta on Spark. The separate quadmart-beta Vercel
-project is on Hobby with Standard Protection enabled and no deployments.
+project is on Hobby with Standard Protection enabled. Narze4/quadmart is now
+connected and beta/backend has a Ready Preview at quadmart-beta-preview.vercel.app.
 Owner approved the beta Identity Platform/App Check setup and restricted server
 identity. The upgrade, provider registration, exact Preview identity grant and
-14 Preview-only environment values are now saved. Billing remains unlinked.
+15 Preview-only environment values are now saved. Billing remains unlinked.
 The deployed beta rules match the local file exactly; all 21 index definitions
 match and are READY. The only database record is the invite-only Emory policy;
-there are zero beta Auth accounts and no tester memberships.
+there were zero beta Auth accounts and no tester memberships at initial setup.
 Unauthenticated listing and admission-policy reads both returned HTTP 403.
 The real saved configuration passed the deployment guard; five mismatched
 project/environment/App Check configurations were rejected. The beta service
 account has exactly datastore.user and firebaseauth.viewer, with no user-managed
 keys. This is configuration verification, not live federated-token acceptance.
-Vercel CLI renewal is blocked on interactive sign-in. App Check enforcement,
-hostname-to-Preview assignment, deployment and hosted acceptance remain pending.
-The connection is not live or ready for student invitations.
+Hosted smoke checks, November 2:
+- Correct Preview project, branch, source commit and hostname confirmed.
+- Anonymous hostname/API requests redirect to Vercel authentication.
+- Two disposable synthetic email/password accounts signed in successfully;
+  both were denied direct listing reads (403) while uninvited. Each could read
+  the admission policy and request its own missing status documents (404).
+  No verification emails were sent; this is not real mailbox verification.
+- Browser sign-in reached account setup, which failed because the server's
+  firebase-admin/auth import could not load its ESM dependency under Vercel's
+  default runtime flags. The saved Preview-only NODE_OPTIONS fix was reproduced
+  against a clean exact-lockfile install: disabled failed with ERR_REQUIRE_ESM;
+  enabled loaded Auth, App Check, Firestore and Google Auth successfully.
+- Corrected redeployment awaits the owner's Vercel MFA challenge. Keyless live
+  server access, App Check enforcement and hosted trading are not yet passed.
+- Both disposable Auth accounts were removed after testing. A fresh inventory
+  confirmed zero Auth accounts and betaSettings as the only database collection.
+  No real student accounts, memberships or invitations were created.
+The deployment exists, but it is not ready for student invitations.
 
 Hosted beta signup/verification, direct Firebase App Check rejection, session
 renewal, two-account trading, restricted photos, backup/restore, real-phone

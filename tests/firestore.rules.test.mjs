@@ -55,11 +55,12 @@ test('seller cannot transfer ownership or complete sale from client', async () =
   await assertFails(updateDoc(doc(auth(),'listings/desk'),{sellerUid:'bob'}));
   await assertFails(updateDoc(doc(auth(),'listings/desk'),{status:'sold'}));
 });
-test('private account data is owner-only; public profile is campus-only', async () => {
+test('private account data is owner-only; public profiles stay within the regional market', async () => {
   await assertSucceeds(getDoc(doc(auth(),'users/alice')));
   await assertFails(getDoc(doc(auth('bob','bob@emory.edu'),'users/alice')));
   await assertSucceeds(getDoc(doc(auth('bob','bob@emory.edu'),'publicProfiles/alice')));
-  await assertFails(getDoc(doc(auth('eve','eve@uga.edu'),'publicProfiles/alice')));
+  await assertSucceeds(getDoc(doc(auth('eve','eve@uga.edu'),'publicProfiles/alice')));
+  await assertFails(getDoc(doc(auth('eve','eve@utk.edu'),'publicProfiles/alice')));
 });
 test('direct saved writes and forged private profile changes require the backend', async () => {
   await assertFails(updateDoc(doc(auth(),'users/alice'),{savedListings:['desk']}));

@@ -23,7 +23,7 @@ try{
  const history=db.batch();
  history.set(db.doc('users/paging-buyer'),{uid:'paging-buyer',email:'pagination-buyer@emory.edu',displayName:'Paging Buyer',campusId:'emory.edu',createdAt});
  history.set(db.doc('publicProfiles/paging-buyer'),{uid:'paging-buyer',displayName:'Paging Buyer',campusId:'emory.edu',university:'Emory University',createdAt,transactions:65});
- history.set(db.doc('publicProfiles/foreign-profile'),{displayName:'Hidden campus student',campusId:'uga.edu',createdAt});
+ history.set(db.doc('publicProfiles/foreign-profile'),{displayName:'Hidden campus student',campusId:'utk.edu',createdAt});
  for(let i=0;i<135;i++)history.set(db.doc(`notifications/notice${String(i).padStart(3,'0')}`),{userId:uid,title:`Paging notice ${i}`,read:false,createdAt,type:'message'});
  history.set(db.doc('notifications/foreign'),{userId:'paging-buyer',title:'Other account notification',read:false,createdAt});
  for(let i=0;i<65;i++){

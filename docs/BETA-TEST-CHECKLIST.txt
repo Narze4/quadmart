@@ -35,8 +35,11 @@ DONE / EVIDENCE
   passwords; Identity Platform, restricted App Check registration and keyless
   Preview identity are configured. Fourteen settings are saved only in the
   protected Hobby beta project's Preview environment. Billing is unlinked.
-  Deployment awaits Vercel CLI sign-in renewal. App Check enforcement, hosted
-  acceptance and beta recovery remain pending; see BETA-CLOUD-CONNECTION.txt.
+  Narze4/quadmart is now connected; beta/backend has a Ready protected Preview
+  at quadmart-beta-preview.vercel.app. Hosted testing caught a server runtime
+  import failure; the documented Preview-only fix is saved and redeployment
+  awaits Vercel MFA. App Check enforcement, hosted acceptance and beta recovery
+  remain pending; see BETA-CLOUD-CONNECTION.txt.
   No student accounts or invitations were created.
 - Local invitation candidate passed 220 automated tests, 100 backend checkpoints
   and 143 browser scenarios with zero unexpected page errors. This is separate
@@ -46,6 +49,10 @@ DONE / EVIDENCE
   100 backend checks and 143 browser cases, with zero unexpected page errors.
   BETA-CONNECTION-TEST-RESULTS.txt records the exact split runs and limitations.
   This supersedes the earlier local candidate count, not the published CI run.
+- Published beta CI run 81 now passes on f966db2: 231 automated tests,
+  100 backend checkpoints and 143 browser scenarios with zero unexpected errors.
+  Both disposable uninvited beta accounts were denied direct database listing
+  reads. These checks do not complete hosted signup or two-person acceptance.
 
 BEFORE THE FIRST STUDENT INVITATIONS — IN ORDER
 

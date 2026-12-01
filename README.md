@@ -37,6 +37,7 @@ Stop separately running emulators first. The integration command builds the app,
 - Production quadmart-4410f and main are outside this development rollout. Production migration, the invitation hostname and public release require a separate reviewed plan.
 - [Backend configuration and rules](docs/FIREBASE-SECURITY.md)
 - [Pagination and account-page behavior](docs/PAGED-READS.md)
+- [Georgia university selling and browsing](docs/REGIONAL-MARKETPLACE.md)
 - [Abuse protection and operations](docs/ABUSE-AND-OPERATIONS.md)
 - [Moderation](docs/SAFETY-AND-MODERATION.md) and [account/photo cleanup](docs/ACCOUNT-AND-PHOTO-CLEANUP.md)
 - [Scheduled maintenance and encrypted recovery](docs/SCHEDULED-MAINTENANCE-AND-BACKUPS.md)

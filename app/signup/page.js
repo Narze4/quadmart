@@ -14,7 +14,7 @@ import Button from '@/components/ui/Button'
 import { UNIVERSITIES, getUniversityFromEmail } from '@/lib/universities'
 
 const BENEFITS = [
-  'See listings only from your own campus',
+  'Shop your campus and shared listings from nearby universities',
   'Message buyers and sellers directly',
   'Verified with your university email',
 ]

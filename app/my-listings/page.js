@@ -19,6 +19,7 @@ import Button from '@/components/ui/Button'
 import EmptyState from '@/components/ui/EmptyState'
 import CategoryPlaceholder from '@/components/CategoryPlaceholder'
 import MarkAsSoldModal from '@/components/MarkAsSoldModal'
+import { marketRegion } from '@/lib/market-regions.mjs'
 
 const TABS = ['Active', 'Reserved', 'Sold']
 
@@ -80,17 +81,17 @@ function SellerListings({ user }) {
     feed.updateItems(new Map([[id, { status, ...(version === undefined ? {} : { version }) }]]))
   }
 
-  const handleSetStatus = async (listing, status) => {
+  const handleSetStatus = async (listing, status, audience) => {
     if (updatingId) return
     setUpdatingId(listing.id)
     setActionError('')
-    const data = { listingId: listing.id, status, expectedVersion: listing.version ?? 0 }
+    const data = { listingId: listing.id, ...(audience ? { audience } : { status }), expectedVersion: listing.version ?? 0 }
     const signature = JSON.stringify(data)
     if (!pendingState.current.has(signature)) pendingState.current.set(signature, crypto.randomUUID())
     try {
-      const result = await marketApi('listingState', { ...data, requestId: pendingState.current.get(signature) })
+      const result = await marketApi(audience ? 'listingAudience' : 'listingState', { ...data, requestId: pendingState.current.get(signature) })
       if (!active.current) return
-      setLocalStatus(listing.id, result.status, result.version)
+      feed.updateItems(new Map([[listing.id, { status: result.status, version: result.version, audience: result.audience, marketRegion: result.marketRegion }]]))
       pendingState.current.delete(signature)
     } catch (error) {
       if (!active.current) return
@@ -188,7 +189,15 @@ function SellerListings({ user }) {
                   </Link>
 
                   {status !== 'sold' && (
-                    <div className="flex gap-2 shrink-0">
+                    <div className="flex flex-wrap gap-2 sm:max-w-sm">
+                      {marketRegion(getCampusId(user.email)) && <label className="w-full text-xs text-text-secondary">
+                        Listing audience
+                        <select aria-label={`Audience for ${listing.title}`} value={listing.audience ?? 'campus'} disabled={!!updatingId}
+                          onChange={event => handleSetStatus(listing, null, event.target.value)} className="input-field mt-1 text-sm">
+                          <option value="campus">My university only</option>
+                          <option value="region">Georgia universities</option>
+                        </select>
+                      </label>}
                       {status === 'active' && (
                         <button
                           onClick={() => handleSetStatus(listing, 'reserved')}

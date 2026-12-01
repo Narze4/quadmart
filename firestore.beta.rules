@@ -22,13 +22,28 @@ service cloud.firestore {
           || get(/databases/$(database)/documents/moderationAccounts/$(request.auth.uid)).data.suspended != true);
     }
     function betaPolicyRequired() { return true; } // Replaced only in generated beta rules.
+    function georgiaCampuses() {
+      return ['emory.edu', 'uga.edu', 'gatech.edu', 'scad.edu', 'gsu.edu', 'kennesaw.edu'];
+    }
+    function sameMarket(otherCampus) {
+      return otherCampus == campus() || (campus() in georgiaCampuses() && otherCampus in georgiaCampuses());
+    }
+    function listingVisible(data) {
+      return data.campusId == campus() || (campus() in georgiaCampuses()
+        && data.get('marketRegion', '') == 'us-ga' && data.status in ['active', 'reserved', 'sold']);
+    }
+    function admittedCampus(policy) {
+      let campuses = policy.get('campusIds', []);
+      return (!('campusIds' in policy) && policy.get('campusId', '') == 'emory.edu' && campus() == 'emory.edu')
+        || (!('campusId' in policy) && campuses is list && campuses.size() > 0 && campuses.size() <= 6
+          && campuses.toSet().size() == campuses.size() && campuses.hasOnly(georgiaCampuses()) && campus() in campuses);
+    }
     function betaAllowed() {
       return (!betaPolicyRequired() && !exists(/databases/$(database)/documents/betaSettings/access))
         || (get(/databases/$(database)/documents/betaSettings/access).data.mode == 'invite-only'
-          && get(/databases/$(database)/documents/betaSettings/access).data.campusId == 'emory.edu'
-          && campus() == 'emory.edu'
+          && admittedCampus(get(/databases/$(database)/documents/betaSettings/access).data)
           && get(/databases/$(database)/documents/betaAccess/$(request.auth.uid)).data.active == true
-          && get(/databases/$(database)/documents/betaAccess/$(request.auth.uid)).data.campusId == 'emory.edu');
+          && get(/databases/$(database)/documents/betaAccess/$(request.auth.uid)).data.campusId == campus());
     }
     // Client cursors must stay bounded even when callers bypass the UI.
     function bounded(maximum) {
@@ -49,18 +64,18 @@ service cloud.firestore {
     }
     // Public-facing fields must be explicitly projected by the trusted backend.
     match /publicProfiles/{uid} {
-      allow get: if student() && resource.data.campusId == campus();
-      allow list: if bounded(25) && student() && resource.data.campusId == campus();
+      allow get: if student() && sameMarket(resource.data.campusId);
+      allow list: if bounded(25) && student() && sameMarket(resource.data.campusId);
       allow write: if false;
       match /reviews/{reviewId} {
-        allow get: if student() && resource.data.campusId == campus();
-        allow list: if bounded(25) && student() && resource.data.campusId == campus();
+        allow get: if student() && sameMarket(resource.data.campusId);
+        allow list: if bounded(25) && student() && sameMarket(resource.data.campusId);
         allow write: if false;
       }
     }
     match /listings/{listingId} {
-      allow get: if student() && resource.data.campusId == campus();
-      allow list: if bounded(25) && student() && resource.data.campusId == campus();
+      allow get: if student() && listingVisible(resource.data);
+      allow list: if bounded(25) && student() && listingVisible(resource.data);
       // Server validates photos/ownership and atomically applies publication quotas.
       allow create, update: if false;
       allow delete: if student() && resource.data.sellerUid == request.auth.uid

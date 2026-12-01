@@ -8,6 +8,8 @@ import { useAuth } from '@/lib/auth-context'
 import { marketApi } from '@/lib/market-api'
 import AuthenticatedHeader from '@/components/AuthenticatedHeader'
 import Footer from '@/components/Footer'
+import { AudiencePicker } from '@/components/UniversityReach'
+import { getCampusId } from '@/lib/utils'
 
 const TOTAL_STEPS = 6
 const CONDITIONS = ['New', 'Like New', 'Good', 'Fair']
@@ -63,6 +65,7 @@ export default function SellPage() {
     description: '',
     price: '',
     condition: 'New',
+    audience: 'campus',
   })
 
   useEffect(() => {
@@ -150,6 +153,7 @@ export default function SellPage() {
         title: form.title.trim(), description: form.description.trim(),
         price: Number(form.price), category: form.category, condition: form.condition,
         imageIds: assets.map(asset => asset.id),
+        audience: form.audience,
       }
       const signature = JSON.stringify(data)
       if (pendingListing.current?.signature !== signature) pendingListing.current = { signature, requestId: crypto.randomUUID() }
@@ -375,7 +379,7 @@ export default function SellPage() {
                   </button>
                 ))}
               </div>
-
+              <AudiencePicker campusId={getCampusId(user.email)} value={form.audience} onChange={value => set('audience', value)} disabled={submitting} />
             </div>
           )}
           </div>

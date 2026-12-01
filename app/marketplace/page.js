@@ -14,6 +14,7 @@ import ListingCard from '@/components/ListingCard'
 import EmptyState from '@/components/ui/EmptyState'
 import Button from '@/components/ui/Button'
 import Modal from '@/components/Modal'
+import { MarketScope } from '@/components/UniversityReach'
 
 const TABS = [
   { label: 'All', value: 'All', icon: (
@@ -91,6 +92,7 @@ export default function MarketplacePage() {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState('All')
   const [search, setSearch] = useState('')
+  const [scope, setScope] = useState('campus')
   const [sort, setSort] = useState('newest')
   const [condition, setCondition] = useState('')
   const [minPrice, setMinPrice] = useState('')
@@ -112,9 +114,9 @@ export default function MarketplacePage() {
   const [retryKey, setRetryKey] = useState(0)
   const [settledFilters, setSettledFilters] = useState(null)
   useEffect(() => {
-    const timer = setTimeout(() => setSettledFilters({ category: activeTab, search, sort, condition, minPrice, maxPrice }), 300)
+    const timer = setTimeout(() => setSettledFilters({ category: activeTab, search, sort, condition, minPrice, maxPrice, scope }), 300)
     return () => clearTimeout(timer)
-  }, [activeTab, search, sort, condition, minPrice, maxPrice])
+  }, [activeTab, search, sort, condition, minPrice, maxPrice, scope])
   const enabled = !!user?.emailVerified && !!settledFilters
   const configuration = useMemo(() => ({
     enabled,
@@ -124,7 +126,7 @@ export default function MarketplacePage() {
   }), [enabled, user, settledFilters, retryKey])
   const feed = useCursorFeed(configuration)
   const filtered = feed.items
-  const filtersPending = !settledFilters || settledFilters.category !== activeTab || settledFilters.search !== search || settledFilters.sort !== sort || settledFilters.condition !== condition || settledFilters.minPrice !== minPrice || settledFilters.maxPrice !== maxPrice
+  const filtersPending = !settledFilters || settledFilters.category !== activeTab || settledFilters.search !== search || settledFilters.sort !== sort || settledFilters.condition !== condition || settledFilters.minPrice !== minPrice || settledFilters.maxPrice !== maxPrice || settledFilters.scope !== scope
   const invalidPrice = (minPrice !== '' && (!Number.isFinite(Number(minPrice)) || Number(minPrice) < 0)) || (maxPrice !== '' && (!Number.isFinite(Number(maxPrice)) || Number(maxPrice) < 0)) || (minPrice !== '' && maxPrice !== '' && Number(minPrice) > Number(maxPrice))
   const fetchLoading = feed.loading || filtersPending
   const fetchError = !!feed.error && !filtered.length
@@ -160,7 +162,8 @@ export default function MarketplacePage() {
     <div className="min-h-screen flex flex-col bg-bg">
       <AuthenticatedHeader />
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
-        <h1 className="text-3xl font-bold text-text-primary mb-1">{university} Marketplace</h1>
+        <h1 className="text-3xl font-bold text-text-primary mb-1">{scope === 'region' ? 'Georgia Universities' : university} Marketplace</h1>
+        <MarketScope campusId={getCampusId(user.email)} value={scope} onChange={setScope} />
         {!fetchLoading && !fetchError && (
           <p className="text-sm text-text-secondary mb-6">
             {filtered.length} listing{filtered.length === 1 ? '' : 's'}{feed.hasMore ? ' shown so far' : ' found'}

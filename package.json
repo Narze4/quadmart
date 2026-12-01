@@ -10,6 +10,7 @@
     "test:credentials": "node --test tests/federation.test.mjs tests/cloud-targets.test.mjs",
     "deploy:rules:development": "firebase deploy --only firestore:rules,firestore:indexes --project quadmart-development",
     "test:rules": "firebase emulators:exec --only firestore --project demo-quadmart \"node --test tests/firestore.rules.test.mjs\"",
+    "test:regional": "node scripts/beta-rules.mjs --check && firebase emulators:exec --only firestore --project demo-quadmart \"node --test tests/regional-market.test.mjs\"",
     "emulators": "firebase emulators:start --only auth,firestore --project demo-quadmart",
     "dev:local": "node scripts/dev-local.mjs",
     "build:local": "NEXT_PUBLIC_USE_FIREBASE_EMULATORS=true next build",
@@ -34,7 +35,7 @@
     "firebase": "^12.19.0",
     "firebase-admin": "^14.5.0",
     "google-auth-library": "^11.3.1",
-    "next": "16.4.3",
+    "next": "16.4.6",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "sharp": "^0.35.5"
@@ -44,7 +45,7 @@
     "@tailwindcss/postcss": "^4",
     "dotenv": "^17.4.2",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.4.6",
     "firebase-tools": "^15.34.1",
     "playwright": "^1.60.0",
     "tailwindcss": "^4"

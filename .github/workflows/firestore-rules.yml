@@ -26,6 +26,7 @@ jobs:
       - run: npm run test:uploads
       - run: npm run test:safety
       - run: npm run test:beta
+      - run: npm run test:regional
       - run: npm run test:abuse
       - run: npm run test:observability
       - run: npm run test:cleanup
